@@ -1,0 +1,178 @@
+/* -----------------------------
+   Mobile-first Responsive Styles
+   ----------------------------- */
+
+/* Base utilities */
+:root {
+  --brand-brown:#7b4f2c;
+  --brand-beige:#f5efe6;
+
+  /* Fluid type scale for small screens up to desktop */
+  --fs-sm: clamp(0.9rem, 0.86rem + 0.3vw, 1rem);
+  --fs-base: clamp(1rem, 0.95rem + 0.4vw, 1.05rem);
+  --fs-lg: clamp(1.05rem, 1rem + 0.7vw, 1.2rem);
+  --radius-lg: 1.5rem;
+}
+
+* { box-sizing: border-box; }
+img { max-width: 100%; display: block; }
+
+/* Typography helpers (applies gently; Tailwind still drives headings) */
+body { font-size: var(--fs-base); line-height: 1.6; }
+.card-desc, .card-bullets, .panel, .step, .faq { font-size: var(--fs-sm); }
+
+.skip-link{
+  position:absolute; left:-999px; top:auto;
+  width:1px; height:1px; overflow:hidden;
+}
+.skip-link:focus{
+  position:fixed; left:12px; top:12px; width:auto; height:auto;
+  background:#fff; color:#111; padding:.5rem .75rem; border-radius:.75rem;
+  border:1px solid #e5e5e5; z-index:50;
+}
+
+/* Nav */
+.nav-link{ color:#1f2937; }
+.nav-link:hover{ color:var(--brand-brown); }
+.nav-link.cta{
+  padding:.5rem .9rem; border:1px solid #e5e5e5; border-radius:.75rem;
+}
+.nav-link.cta:hover{ background:#f5f5f4; }
+
+/* Buttons: bigger tap targets on mobile */
+.btn-primary,
+.btn-secondary,
+.btn-dark{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.9rem 1.15rem; border-radius:1rem;
+}
+.btn-primary{ background:var(--brand-brown); color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+.btn-primary:hover{ opacity:.95; }
+.btn-secondary{ border:1px solid #e5e5e5; color:#111; }
+.btn-secondary:hover{ background:#f5f5f4; }
+.btn-dark{ background:#111; color:#fff; }
+.btn-dark:hover{ opacity:.95; }
+
+/* Make CTAs full-width on very small devices */
+@media (max-width: 480px){
+  .btn-primary, .btn-secondary, .btn-dark{ width:100%; }
+}
+
+/* Form inputs */
+.input{
+  margin-top:.25rem; width:100%; border:1px solid #e5e5e5; padding:.7rem .85rem; border-radius:.85rem;
+}
+
+/* Hero image: fluid height across screens */
+.hero-img{
+  height: clamp(220px, 48vw, 420px);
+  width: 100%;
+  object-fit: cover;
+  transform: translateY(0);
+  transition: transform .6s ease, box-shadow .3s ease;
+  border-radius: var(--radius-lg);
+  border:1px solid #e7e5e4;
+}
+.hero-img:hover{
+  transform: translateY(-4px);
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-img{ transition:none; }
+}
+
+/* Cards */
+.card{
+  background:#fafaf9; border:1px solid #e7e5e4; border-radius:var(--radius-lg);
+  padding:1rem; transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.06); }
+.card-img{
+  height: clamp(140px, 36vw, 180px);
+  width:100%; object-fit:cover; border-radius:1rem; border:1px solid #e7e5e4; margin-bottom:.75rem;
+}
+.card-title{
+  font-family:Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size:1.1rem;
+}
+.card-desc{ margin-top:.35rem; color:#514f4b; }
+.card-bullets{ margin-top:.5rem; color:#514f4b; }
+
+/* Panels & Steps (tighter padding on mobile) */
+.panel,
+.step{
+  background:#fff; border:1px solid #e7e5e4; border-radius:var(--radius-lg);
+  padding:1rem;
+}
+.panel{ background:#fafaf9; }
+@media (min-width: 640px){
+  .panel, .step{ padding:1.25rem; }
+}
+@media (min-width: 1024px){
+  .panel, .step{ padding:1.5rem; }
+}
+
+/* Team */
+.team-card{
+  background:#fff; border:1px solid #e7e5e4; border-radius:var(--radius-lg); padding:1rem; text-align:center;
+}
+
+/* FAQ */
+.faq{
+  background:#fafaf9; border:1px solid #e7e5e4; border-radius:1rem; padding:1rem 1.1rem;
+}
+.faq-title{
+  font-weight:600; cursor:pointer; list-style:none;
+  padding-right:.25rem;
+}
+
+/* Footer */
+.footer-link{ color:#57534e; }
+.footer-link:hover{ color:#111827; }
+
+/* Floating WhatsApp button + tooltip (safe area aware) */
+.wa-float{
+  position:fixed;
+  right: calc(18px + env(safe-area-inset-right, 0));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0));
+  z-index:60;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:56px; height:56px; border-radius:50%;
+  background:#25D366; color:#fff; text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+.wa-icon{ width:28px; height:28px; display:block; }
+.wa-tooltip{
+  position:absolute; right:70px; bottom:12px;
+  background:#fff; color:#111; border:1px solid #e7e5e4;
+  border-radius:.75rem; padding:.5rem .75rem; font-size:.85rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.08); white-space:nowrap;
+  opacity:0; transform:translateX(6px);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.wa-float:hover .wa-tooltip{ opacity:1; transform:translateX(0); }
+
+/* Touch screens: hide tooltip, enlarge button slightly */
+@media (max-width: 640px){
+  .wa-tooltip{ display:none; }
+  .wa-float{ width:64px; height:64px; }
+  .wa-icon{ width:30px; height:30px; }
+}
+
+/* Extra small screens: tighten card/panel spacing */
+@media (max-width: 380px){
+  .card, .panel, .step, .faq { padding:.85rem; }
+  .card-img{ height: 130px; }
+}
+
+/* Medium+ screens: relax spacing again */
+@media (min-width: 768px){
+  .card { padding:1.25rem; }
+}
+
+/* Optional: improve focus outlines for accessibility on all controls */
+a:focus-visible, button:focus-visible, .input:focus-visible, summary:focus-visible{
+  outline:2px solid var(--brand-brown);
+  outline-offset:2px;
+  border-radius:.5rem;
+}
